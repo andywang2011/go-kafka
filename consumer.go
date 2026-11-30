@@ -172,7 +172,15 @@ func (c *Consumer) ConsumeClaim(sess sarama.ConsumerGroupSession, claim sarama.C
 		go func() {
 			defer wg.Done()
 			for msg := range msgCh {
-				if err := c.processMessage(workerCtx, sess, msg); err != nil {
+				err := func() (err error) {
+					defer func() {
+						if rec := recover(); rec != nil {
+							err = fmt.Errorf("kafka: handler panic: %v", rec)
+						}
+					}()
+					return c.processMessage(workerCtx, sess, msg)
+				}()
+				if err != nil {
 					// Offset must not advance past a message that could not be
 					// handled or dead-lettered: stop the claim so it is redelivered.
 					failOnce.Do(func() {

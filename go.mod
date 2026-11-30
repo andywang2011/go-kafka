@@ -4,6 +4,7 @@ go 1.27.3
 
 require (
 	github.com/IBM/sarama v1.61.1
+	github.com/andywang2011/go-mq v0.1.0
 	go.uber.org/goleak v1.3.0
 )
 

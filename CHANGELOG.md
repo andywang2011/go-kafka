@@ -9,6 +9,18 @@
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-11-30
+
+
+### Added
+
+- `mqadapter` package: adapts `Producer`/`GroupConsumer` to `go-mq` (`Publish`→`SendMessage`, `Run`→`Start`) with `mq.Recover` on handlers.
+
+### Fixed
+
+- Consumer worker goroutines recover panics from `HandleMessage` and fail the claim without advancing offsets.
+
+
 ## [0.2.0] - 2026-11-07
 
 ### Breaking
